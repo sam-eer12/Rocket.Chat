@@ -17,4 +17,10 @@ describe('getE2EMentions', () => {
 	it.each(['x)|[^]+|(x', 'x)|\\S+|(x', '[^]+'])('gives only mentions with the pattern %j', (hostile) => {
 		expect(getE2EMentions('the code is 1234 @bob', hostile).e2eUserMentions?.filter((mention) => mention !== '@bob')).toEqual([]);
 	});
+
+	it.each(['[', '[](', '[a](b'])('stays fast with many repetitions of %j', (part) => {
+		const start = Date.now();
+		getE2EMentions(part.repeat(50_000), pattern);
+		expect(Date.now() - start).toBeLessThan(1000);
+	});
 });

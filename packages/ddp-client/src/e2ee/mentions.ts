@@ -10,7 +10,7 @@ const isMention = (match: string) => /^>?[@#]\S+$/.test(match);
  */
 export const getE2EMentions = (msg: string, usernamePattern: string): NonNullable<IMessage['e2eMentions']> => {
 	const name = `${usernamePattern}(@(${usernamePattern}))?`;
-	const withoutLinks = msg.replace(/\[[^\]]*\]\([^)]+\)/g, '');
+	const withoutLinks = msg.replace(/\[[^[\]]*\]\([^)[]+\)/g, '');
 	const find = (mention: string) =>
 		(withoutLinks.match(new RegExp(`(^|\\s|>)${mention}`, 'gm')) ?? []).map((match) => match.trim()).filter(isMention);
 

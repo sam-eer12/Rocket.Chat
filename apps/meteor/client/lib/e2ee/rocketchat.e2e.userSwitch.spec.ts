@@ -225,4 +225,25 @@ describe('E2E client on a user switch with no logout', () => {
 		expect(stopClient).not.toHaveBeenCalled();
 		expect(loadedKeyOwner()).toBe('user-a');
 	});
+
+	it('reports an error when the stored private key cannot be loaded, and can start again', async () => {
+		(Rsa.importPrivateKey as jest.Mock).mockRejectedValueOnce(new Error('malformed key'));
+		await expect(e2e.startClient('user-a')).rejects.toThrow('malformed key');
+		expect(e2e.getState()).toBe('ERROR');
+
+		await e2e.startClient('user-a');
+
+		expect(e2e.getState()).toBe('READY');
+		expect(loadedKeyOwner()).toBe('user-a');
+	});
+
+	it('starts again after a start that failed', async () => {
+		(sdk.rest.get as jest.Mock).mockRejectedValueOnce(new Error('network error'));
+		await expect(e2e.startClient('user-a')).rejects.toThrow('network error');
+		expect(e2e.getState()).toBe('ERROR');
+
+		await e2e.startClient('user-a');
+
+		expect(e2e.getState()).toBe('READY');
+	});
 });

@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true; NVM_DIR=/opt/nvm bash scripts/check-deps.sh --install; NODE_PIN=$(node -p \"require('./package.json').volta.node\"); if [ -d \"/opt/nvm/versions/node/v$NODE_PIN\" ]; then ln -sfn \"/opt/nvm/versions/node/v$NODE_PIN\" /opt/nvm/current; fi; export PATH=\"$HOME/.meteor:$HOME/.cargo/bin:$PATH\"; grep -qxF 'export PATH=\"$HOME/.meteor:$HOME/.cargo/bin:$PATH\"' ~/.bashrc || echo 'export PATH=\"$HOME/.meteor:$HOME/.cargo/bin:$PATH\"' >> ~/.bashrc; yarn --immutable && yarn build"
+}
